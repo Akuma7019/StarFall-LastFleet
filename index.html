@@ -83,7 +83,6 @@
     opacity: 0.55;
   }
 
-  /* Fade curtain supporting fast & slow outro transitions */
   #fade-curtain {
     position: absolute;
     inset: 0;
@@ -101,7 +100,6 @@
     pointer-events: auto;
   }
 
-  /* Transparent bottom-right CONTINUE button on comic pages */
   #comic-continue-btn {
     position: absolute;
     right: 16px;
@@ -130,7 +128,6 @@
     background: rgba(255, 255, 255, 0.14);
   }
 
-  /* Non-blocking Title Drop ("LEVEL 01 / THE ESCAPE") */
   #title-drop {
     position: absolute;
     top: 30%;
@@ -155,13 +152,14 @@
   }
   .td-main {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.22em;
     color: rgba(244, 248, 252, 0.95);
     text-transform: uppercase;
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
     padding: 0 12px;
+    white-space: nowrap;
   }
   .td-rule {
     width: 48px;
@@ -170,7 +168,6 @@
     background: rgba(255, 255, 255, 0.38);
   }
 
-  /* ULTRA-MINIMAL TRANSPARENT GAMEPLAY HUD */
   #hud {
     position: absolute;
     inset: 0;
@@ -204,6 +201,16 @@
     text-transform: uppercase;
     background: transparent;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+  }
+
+  .hud-dist {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: rgba(229, 184, 105, 0.92);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+    display: none;
   }
 
   .hud-vitals {
@@ -309,7 +316,6 @@
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
   }
 
-  /* FLEET STRIKE transparent radial ring */
   #strike-btn {
     position: absolute;
     right: 14px;
@@ -389,7 +395,86 @@
     50% { filter: drop-shadow(0 0 12px rgba(229, 184, 105, 0.85)); }
   }
 
-  /* Minimalist shuttle cockpit advisory (fixed size, opacity blink only) */
+  /* HYPERJUMP radial ring (Level 2) */
+  #hyper-btn {
+    position: absolute;
+    right: 94px;
+    bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: transform 0.12s ease;
+  }
+  #hyper-btn svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+  }
+  #hyper-btn .hyper-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.15);
+    stroke-width: 3.5;
+  }
+  #hyper-btn .hyper-arc {
+    fill: none;
+    stroke: url(#hyperGrad);
+    stroke-width: 4.2;
+    stroke-linecap: round;
+    stroke-dasharray: 213.6;
+    stroke-dashoffset: 213.6;
+    transition: stroke-dashoffset 0.12s linear;
+  }
+  #hyper-btn .hyper-label {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-align: center;
+    line-height: 1.08;
+    color: rgba(240, 246, 252, 0.72);
+    text-shadow: 0 1px 5px #000;
+    z-index: 2;
+  }
+  #hyper-btn .hyper-pct {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: #fde68a;
+    text-shadow: 0 1px 5px #000;
+    z-index: 2;
+    margin-top: 2px;
+  }
+  #hyper-btn.ready {
+    animation: hyperPulse 1.05s infinite ease-in-out;
+  }
+  #hyper-btn.ready .hyper-label {
+    color: #ffffff;
+  }
+  #hyper-btn.ready .hyper-pct {
+    color: #7cefff;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  #hyper-btn:active {
+    transform: scale(0.92);
+  }
+  @keyframes hyperPulse {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(229, 184, 105, 0.5)); }
+    50% { filter: drop-shadow(0 0 13px rgba(255, 255, 255, 0.9)); }
+  }
+
   #alert-popup {
     position: absolute;
     top: 22%;
@@ -420,7 +505,6 @@
     50% { opacity: 1; }
   }
 
-  /* MINIMALISTIC INDIE-SHUTTLE MODALS (No heavy neon) */
   .overlay-modal {
     position: absolute;
     inset: 0;
@@ -520,9 +604,9 @@
     background: rgba(255, 255, 255, 0.04);
     color: rgba(235, 240, 246, 0.9);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     cursor: pointer;
     transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
@@ -543,21 +627,19 @@
     <canvas id="game-canvas"></canvas>
     <div class="scanlines"></div>
 
-    <!-- Comic Continue button -->
     <button id="comic-continue-btn" aria-label="Continue">CONTINUE &#9656;</button>
 
-    <!-- Non-blocking Title Drop -->
     <div id="title-drop">
       <div class="td-eyebrow">LEVEL 01</div>
       <div class="td-main">THE ESCAPE</div>
       <div class="td-rule"></div>
     </div>
 
-    <!-- Ultra-minimal transparent Gameplay HUD -->
     <div id="hud">
       <div class="hud-top">
         <div class="hud-top-left">
-          <div class="hud-level">LVL 1</div>
+          <div class="hud-level" id="hud-level">LVL 1</div>
+          <div class="hud-dist" id="hud-dist">4.8 LY</div>
           <div class="hud-vitals">
             <div class="hp-bar" id="hp-bar">
               <div class="hp-seg on"></div>
@@ -580,6 +662,22 @@
 
       <div id="touch-hint">DRAG TO MOVE &bull; HOLD TO FIRE</div>
 
+      <button id="hyper-btn" aria-label="Hyperjump">
+        <svg viewBox="0 0 78 78">
+          <defs>
+            <linearGradient id="hyperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5b869"/>
+              <stop offset="55%" stop-color="#2cf6ff"/>
+              <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+          </defs>
+          <circle class="hyper-bg" cx="39" cy="39" r="34"></circle>
+          <circle class="hyper-arc" id="hyper-arc" cx="39" cy="39" r="34"></circle>
+        </svg>
+        <div class="hyper-label">HYPER<br>JUMP</div>
+        <div class="hyper-pct" id="hyper-pct">0%</div>
+      </button>
+
       <button id="strike-btn" aria-label="Fleet Strike">
         <svg viewBox="0 0 78 78">
           <defs>
@@ -597,10 +695,8 @@
       </button>
     </div>
 
-    <!-- Minimalist shuttle cockpit warning -->
     <div id="alert-popup">[&#9650;] ALERT : ASTEROID BELT</div>
 
-    <!-- Pause Modal (Clean Indie Shuttle Style) -->
     <div class="overlay-modal" id="pause-modal">
       <div class="modal-card">
         <div class="modal-eyebrow">SYSTEM HOLD</div>
@@ -610,13 +706,12 @@
         <div class="btn-stack">
           <button class="menu-btn primary" id="resume-btn">RESUME</button>
           <button class="menu-btn" id="pause-mute-btn">SOUND: ON</button>
-          <button class="menu-btn" id="pause-restart-btn">RESTART LEVEL 1</button>
+          <button class="menu-btn" id="pause-restart-btn">RESTART LEVEL</button>
           <button class="menu-btn" id="pause-intro-btn">REPLAY INTRO</button>
         </div>
       </div>
     </div>
 
-    <!-- Level Complete Modal -->
     <div class="overlay-modal" id="complete-modal">
       <div class="modal-card">
         <div class="modal-eyebrow">SECTOR CLEARED</div>
@@ -642,13 +737,49 @@
           </div>
         </div>
         <div class="btn-stack">
-          <button class="menu-btn primary" id="play-again-btn">REPLAY LEVEL 1</button>
+          <button class="menu-btn primary" id="next-level-btn">NEXT LEVEL: ADMIDST THE STARS</button>
+          <button class="menu-btn" id="play-again-btn">REPLAY LEVEL 1</button>
           <button class="menu-btn" id="comp-intro-btn">WATCH INTRO</button>
         </div>
       </div>
     </div>
 
-    <!-- Game Over Modal -->
+    <div class="overlay-modal" id="complete-l2-modal">
+      <div class="modal-card">
+        <div class="modal-eyebrow">TRANSIT COMPLETE</div>
+        <div class="modal-title amber">LEVEL 2 COMPLETE</div>
+        <div class="modal-rule"></div>
+        <div class="modal-sub">"We carry their memory into the dark..."</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="comp2-score">0</div>
+            <div class="stat-lbl">SCORE</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="comp2-kills">0</div>
+            <div class="stat-lbl">DESTROYED</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="comp2-strikes">0</div>
+            <div class="stat-lbl">FLEET STRIKES</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="comp2-hypers">0</div>
+            <div class="stat-lbl">HYPERJUMPS</div>
+          </div>
+          <div class="stat-box" style="grid-column: span 2;">
+            <div class="stat-val" id="comp2-fleet">8 / 8</div>
+            <div class="stat-lbl">FLEET ALIVE</div>
+          </div>
+        </div>
+        <div class="btn-stack">
+          <button class="menu-btn primary" id="replay-l2-btn">REPLAY LEVEL 2</button>
+          <button class="menu-btn" id="comp2-replay-l1-btn">REPLAY LEVEL 1</button>
+          <button class="menu-btn" id="comp2-intro-btn">WATCH INTRO</button>
+        </div>
+      </div>
+    </div>
+
     <div class="overlay-modal" id="gameover-modal">
       <div class="modal-card">
         <div class="modal-eyebrow">SIGNAL LOST</div>
@@ -666,7 +797,7 @@
           </div>
         </div>
         <div class="btn-stack">
-          <button class="menu-btn primary" id="retry-btn">RETRY LEVEL 1</button>
+          <button class="menu-btn primary" id="retry-btn">RETRY LEVEL</button>
           <button class="menu-btn" id="go-intro-btn">REPLAY INTRO</button>
         </div>
       </div>
@@ -685,17 +816,30 @@
     PLAYING: 'PLAYING',
     OUTRO_FADE: 'OUTRO_FADE',
     COMIC_OUTRO: 'COMIC_OUTRO',
+    COMIC_L2_OUTRO_1: 'COMIC_L2_OUTRO_1',
+    COMIC_L2_OUTRO_2: 'COMIC_L2_OUTRO_2',
+    COMIC_L2_OUTRO_3: 'COMIC_L2_OUTRO_3',
     PAUSED: 'PAUSED',
     COMPLETE: 'COMPLETE',
+    COMPLETE_L2: 'COMPLETE_L2',
     GAMEOVER: 'GAMEOVER'
   };
 
-  // Level 1 timing (~118s brisk run)
-  const LEVEL_DURATION = 118;
-  const BELT_START_TIME = 80;
+  // Level 1 timing: 50s total, asteroid belt starts at 35s
+  const LEVEL_DURATION = 50;
+  const BELT_START_TIME = 35;
+
+  // Level 2 distance tracking: 4.8 LY -> 0.1 LY (0.2 LY per 5s = 0.04 LY/sec)
+  const L2_START_DIST = 4.8;
+  const L2_END_DIST = 0.1;
+  const L2_CRUISE_SPEED = 0.04;
+  // Hyperjump charges 4x slower than Fleet Strike (2.5 / 4 = 0.625 per hit) and jumps 0.7 LY
+  const STRIKE_CHARGE_PER_HIT = 2.5;
+  const HYPERJUMP_CHARGE_PER_HIT = STRIKE_CHARGE_PER_HIT / 4;
+  const HYPERJUMP_DISTANCE = 0.7;
+
   const MAX_HP = 5;
   const FLEET_COUNT = 8;
-  const STRIKE_CHARGE_PER_HIT = 2.5; // ~40 confirmed hits to reach 100%
   const STRIKE_ARC_LEN = 213.6;
 
   /* =========================================================================
@@ -882,6 +1026,44 @@
       }
     }
 
+    playHyperjump() {
+      if (this.muted || !this.ctx) return;
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const g1 = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(85, t);
+      osc.frequency.exponentialRampToValueAtTime(1120, t + 0.65);
+      osc.frequency.exponentialRampToValueAtTime(180, t + 1.65);
+      g1.gain.setValueAtTime(0.01, t);
+      g1.gain.linearRampToValueAtTime(0.16, t + 0.3);
+      g1.gain.exponentialRampToValueAtTime(0.001, t + 1.7);
+      osc.connect(g1);
+      g1.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 1.75);
+
+      if (this.noiseBuffer) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const f = this.ctx.createBiquadFilter();
+        f.type = 'bandpass';
+        f.frequency.setValueAtTime(220, t);
+        f.frequency.exponentialRampToValueAtTime(2800, t + 0.55);
+        f.frequency.exponentialRampToValueAtTime(320, t + 1.6);
+        f.Q.value = 1.8;
+        const g2 = this.ctx.createGain();
+        g2.gain.setValueAtTime(0.01, t);
+        g2.gain.linearRampToValueAtTime(0.2, t + 0.45);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + 1.65);
+        src.connect(f);
+        f.connect(g2);
+        g2.connect(this.ctx.destination);
+        src.start(t);
+        src.stop(t + 1.68);
+      }
+    }
+
     playUIClick() {
       if (this.muted || !this.ctx) return;
       const t = this.ctx.currentTime;
@@ -1008,7 +1190,7 @@
     }
 
     spawnPopup(x, y, text, color = '#e5b869') {
-      this.popups.push({ x, y, text, color, life: 0.68, maxLife: 0.68 });
+      this.popups.push({ x, y, text, color, life: 0.72, maxLife: 0.72 });
     }
 
     update(dt) {
@@ -1071,6 +1253,105 @@
   }
 
   /* =========================================================================
+   *  PASSING BACKGROUND PLANETS
+   * ========================================================================= */
+  class PassingPlanet {
+    constructor(W, themeIndex) {
+      const themes = [
+        { c0: '#bae6fd', c1: '#0284c7', c2: '#0f172a', atm: 'rgba(56,189,248,0.22)', band: 'rgba(255,255,255,0.14)', ring: true, ringColor: 'rgba(186,230,253,0.34)', rMin: 26, rMax: 42 },
+        { c0: '#fde68a', c1: '#b45309', c2: '#1c1917', atm: 'rgba(251,191,36,0.18)', band: 'rgba(255,237,213,0.16)', ring: true, ringColor: 'rgba(229,184,105,0.38)', rMin: 34, rMax: 52 },
+        { c0: '#e9d5ff', c1: '#6b21a8', c2: '#0f0720', atm: 'rgba(168,85,247,0.22)', band: 'rgba(216,180,254,0.12)', ring: false, rMin: 22, rMax: 36 },
+        { c0: '#a7f3d0', c1: '#047857', c2: '#061918', atm: 'rgba(52,211,153,0.18)', band: 'rgba(209,250,229,0.13)', ring: false, rMin: 18, rMax: 30 },
+        { c0: '#fecaca', c1: '#9a3412', c2: '#140c0c', atm: 'rgba(249,115,22,0.16)', band: 'rgba(254,215,170,0.12)', ring: false, rMin: 20, rMax: 34 }
+      ];
+      this.theme = themes[themeIndex % themes.length];
+      this.r = this.theme.rMin + Math.random() * (this.theme.rMax - this.theme.rMin);
+      const side = Math.random() > 0.5 ? 1 : -1;
+      const offset = this.r * 0.6 + Math.random() * (W * 0.28);
+      this.x = Math.max(this.r * 0.4, Math.min(W - this.r * 0.4, W / 2 + side * offset));
+      this.y = -this.r * 2.2;
+      this.vy = 26 + Math.random() * 18;
+      this.tilt = (Math.random() - 0.5) * 0.55;
+      this.alpha = 0.72 + Math.random() * 0.2;
+      this.craters = [];
+      const count = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < count; i++) {
+        this.craters.push({
+          ox: (Math.random() - 0.5) * this.r * 0.9,
+          oy: (Math.random() - 0.5) * this.r * 0.9,
+          cr: this.r * (0.08 + Math.random() * 0.1)
+        });
+      }
+    }
+
+    update(dt, boost = 1) {
+      this.y += this.vy * boost * dt;
+    }
+
+    render(ctx) {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.translate(this.x, this.y);
+
+      const halo = ctx.createRadialGradient(0, 0, this.r * 0.85, 0, 0, this.r * 1.45);
+      halo.addColorStop(0, this.theme.atm);
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, 0, this.r * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (this.theme.ring) {
+        ctx.save();
+        ctx.rotate(this.tilt);
+        ctx.strokeStyle = this.theme.ringColor;
+        ctx.lineWidth = Math.max(2, this.r * 0.1);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.r * 1.65, this.r * 0.34, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const pg = ctx.createRadialGradient(-this.r * 0.34, -this.r * 0.34, this.r * 0.08, 0, 0, this.r);
+      pg.addColorStop(0, this.theme.c0);
+      pg.addColorStop(0.46, this.theme.c1);
+      pg.addColorStop(1, this.theme.c2);
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(0, 0, this.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, this.r, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = this.theme.band;
+      ctx.fillRect(-this.r, -this.r * 0.35, this.r * 2, this.r * 0.18);
+      ctx.fillRect(-this.r, this.r * 0.12, this.r * 2, this.r * 0.14);
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      for (const c of this.craters) {
+        ctx.beginPath();
+        ctx.arc(c.ox, c.oy, c.cr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      if (this.theme.ring) {
+        ctx.save();
+        ctx.rotate(this.tilt);
+        ctx.strokeStyle = this.theme.ringColor;
+        ctx.lineWidth = Math.max(2, this.r * 0.1);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.r * 1.65, this.r * 0.34, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+  }
+
+  /* =========================================================================
    *  ASTEROID ENTITY
    * ========================================================================= */
   class Asteroid {
@@ -1081,7 +1362,6 @@
       this.r = tier === 1 ? 13 : tier === 2 ? 21 : 31;
       this.hp = tier === 1 ? 1 : tier === 2 ? 2 : 4;
       this.maxHp = this.hp;
-      // Noticeably snappier asteroid speeds
       this.vy = (tier === 1 ? 215 : tier === 2 ? 158 : 118) * speedScale * (0.9 + Math.random() * 0.24);
       this.vx = (Math.random() - 0.5) * (tier === 1 ? 52 : 24);
       this.rot = Math.random() * Math.PI * 2;
@@ -1162,7 +1442,7 @@
   }
 
   /* =========================================================================
-   *  COMIC BOOK RENDERER (Opening 2 Pages + Outro Page 3)
+   *  COMIC BOOK RENDERER (Intro 1–2, L1 Outro, L2 Outro 1–3)
    * ========================================================================= */
   class ComicRenderer {
     constructor(sprites) {
@@ -1249,7 +1529,6 @@
       const p3h = Math.floor(usableH * 0.25);
       const p4h = usableH - p1h - p2h - p3h - gap * 3 - 16;
 
-      // (a) Aethelgard
       const x1 = pad, y1 = topY;
       ctx.save();
       this._panelFrame(ctx, x1, y1, usableW, p1h, 'rgba(44,246,255,0.65)');
@@ -1292,7 +1571,6 @@
       this._narrationBox(ctx, x1 + 8, y1 + 8, usableW * 0.64, 'AETHELGARD. Our cradle of glass spires and emerald oceans.');
       ctx.restore();
 
-      // (b) Alien rift invasion
       const x2 = pad, y2 = y1 + p1h + gap;
       ctx.save();
       this._panelFrame(ctx, x2, y2, usableW, p2h, 'rgba(168,85,247,0.75)');
@@ -1338,7 +1616,6 @@
       this._narrationBox(ctx, x2 + 8, y2 + 8, usableW * 0.72, 'Then the sky tore open. No warning. No mercy.', 'left', '#ff2e88');
       ctx.restore();
 
-      // (c) Burning cities
       const x3 = pad, y3 = y2 + p2h + gap;
       ctx.save();
       this._panelFrame(ctx, x3, y3, usableW, p3h, 'rgba(255,122,24,0.72)');
@@ -1384,7 +1661,6 @@
       this._narrationBox(ctx, x3 + 8, y3 + 8, usableW * 0.66, 'IN ONE HOUR, OUR SKY BURNED.', 'left', '#ff7a18');
       ctx.restore();
 
-      // (d) Underground launch bay & DNA cryo-pods
       const x4 = pad, y4 = y3 + p3h + gap;
       ctx.save();
       this._panelFrame(ctx, x4, y4, usableW, p4h, 'rgba(44,246,255,0.65)');
@@ -1439,7 +1715,6 @@
       const p2h = Math.floor(usableH * 0.28);
       const p3h = usableH - p1h - p2h - gap * 2 - 18;
 
-      // (a) 8 surviving ships launching
       const x1 = pad, y1 = topY;
       ctx.save();
       this._panelFrame(ctx, x1, y1, usableW, p1h, 'rgba(255,122,24,0.72)');
@@ -1466,7 +1741,6 @@
       this._narrationBox(ctx, x1 + 8, y1 + 8, usableW - 16, 'EIGHT SHIPS. All that remains of a billion voices.', 'center', '#ff7a18');
       ctx.restore();
 
-      // (b) DNA cryo-pods
       const x2 = pad, y2 = y1 + p1h + gap;
       ctx.save();
       this._panelFrame(ctx, x2, y2, usableW, p2h, 'rgba(52,211,153,0.7)');
@@ -1493,7 +1767,6 @@
       this._narrationBox(ctx, x2 + 8, y2 + 8, usableW - 16, 'Inside their cryo-pods: every seed, every species, preserved.', 'center', '#34d399');
       ctx.restore();
 
-      // (c) Commander close-up
       const x3 = pad, y3 = y2 + p2h + gap;
       ctx.save();
       this._panelFrame(ctx, x3, y3, usableW, p3h, 'rgba(44,246,255,0.65)');
@@ -1524,7 +1797,6 @@
       ctx.restore();
     }
 
-    // PAGE 3: OUTRO COMIC (Fleet clearing the asteroid belt + Commander's Star Map Telemetry)
     renderOutroPage(ctx, W, H, t) {
       ctx.fillStyle = '#03040a';
       ctx.fillRect(0, 0, W, H);
@@ -1544,7 +1816,6 @@
       const p1h = Math.floor(usableH * 0.44);
       const p2h = usableH - p1h - gap - 18;
 
-      // Upper wide panel: Fleet emerging from trailing edge of asteroid belt into open starlight
       const x1 = pad, y1 = topY;
       ctx.save();
       this._panelFrame(ctx, x1, y1, usableW, p1h, 'rgba(255,255,255,0.32)');
@@ -1557,7 +1828,6 @@
       ctx.fillRect(x1, y1, usableW, p1h);
       this._stars(ctx, x1, y1, usableW, p1h, 110, 77);
 
-      // Trailing edge asteroids drifting away at bottom-left
       const rocks = [
         { ox: 0.08, oy: 0.82, r: 22 }, { ox: 0.19, oy: 0.9, r: 16 },
         { ox: 0.29, oy: 0.78, r: 12 }, { ox: 0.05, oy: 0.62, r: 14 },
@@ -1572,7 +1842,6 @@
         ctx.fill(); ctx.stroke();
       }
 
-      // 8 surviving ships cruising forward into clear space
       ctx.imageSmoothingEnabled = false;
       for (let i = 0; i < 8; i++) {
         const fx = x1 + usableW * (0.42 + (i % 4) * 0.13 + Math.floor(i / 4) * 0.04);
@@ -1594,7 +1863,6 @@
       this._narrationBox(ctx, x1 + 8, y1 + 8, usableW - 16, 'Through the wreckage, the stars opened up.', 'left', 'rgba(255,255,255,0.4)');
       ctx.restore();
 
-      // Lower panel: Commander's holographic star map & telemetry readouts
       const x2 = pad, y2 = y1 + p1h + gap;
       ctx.save();
       this._panelFrame(ctx, x2, y2, usableW, p2h, 'rgba(229,184,105,0.5)');
@@ -1605,7 +1873,6 @@
       ctx.fillStyle = mapBg;
       ctx.fillRect(x2, y2, usableW, p2h);
 
-      // Subtle holographic grid
       ctx.strokeStyle = 'rgba(44, 246, 255, 0.08)';
       ctx.lineWidth = 1;
       for (let gx = x2 + 24; gx < x2 + usableW; gx += 28) {
@@ -1615,7 +1882,6 @@
         ctx.beginPath(); ctx.moveTo(x2, gy); ctx.lineTo(x2 + usableW, gy); ctx.stroke();
       }
 
-      // Faint pulsing planet marker
       const mx = x2 + usableW * 0.72;
       const my = y2 + p2h * 0.42;
       const pPulse = 1 + Math.sin(t * 3.2) * 0.16;
@@ -1627,7 +1893,6 @@
       ctx.fillStyle = '#34d399';
       ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2); ctx.fill();
 
-      // Crosshair line from fleet marker to planet
       const fx0 = x2 + usableW * 0.24;
       const fy0 = y2 + p2h * 0.56;
       ctx.setLineDash([4, 4]);
@@ -1637,14 +1902,13 @@
       ctx.fillStyle = '#2cf6ff';
       ctx.fillRect(fx0 - 3, fy0 - 3, 6, 6);
 
-      // Clean starship telemetry readouts
       ctx.font = 'bold 9.5px "Courier New", monospace';
       ctx.textAlign = 'left';
       const tx = x2 + 12;
       let ty = y2 + 22;
       const rows = [
         ['TARGET', 'SECTOR 04 // KEPLER-9B?'],
-        ['DISTANCE', '4.2 LY'],
+        ['DISTANCE', '4.8 LY'],
         ['HABITABILITY', '84% VIABLE'],
         ['ATMOSPHERE', 'O2 / N2 TRACE'],
         ['CRYO-PODS', 'INTACT — 98.4%'],
@@ -1659,6 +1923,355 @@
       });
 
       this._narrationBox(ctx, x2 + 8, y2 + p2h - 52, usableW - 16, 'And on the edge of the scope... a pulse of hope.', 'center', 'rgba(229,184,105,0.65)');
+      ctx.restore();
+    }
+
+    // L2 OUTRO PAGE 1: Fleet descending + surface devastation (ruined skyscrapers, downed ships, smoke, embers)
+    renderL2OutroPage1(ctx, W, H, t) {
+      ctx.fillStyle = '#03040a';
+      ctx.fillRect(0, 0, W, H);
+      const pad = 12;
+      const gap = 10;
+      const usableW = W - pad * 2;
+      const usableH = H - pad * 2 - 58;
+
+      ctx.save();
+      ctx.font = '700 11.5px "Courier New", monospace';
+      ctx.fillStyle = 'rgba(255, 92, 110, 0.92)';
+      ctx.textAlign = 'left';
+      ctx.fillText('ARRIVAL  //  DEVASTATION', pad, pad + 12);
+      ctx.restore();
+
+      const topY = pad + 22;
+      const p1h = Math.floor(usableH * 0.36);
+      const p2h = usableH - p1h - gap - 18;
+
+      // Top panel: Fleet entering ash-clouded orbit over scarred planet
+      const x1 = pad, y1 = topY;
+      ctx.save();
+      this._panelFrame(ctx, x1, y1, usableW, p1h, 'rgba(255, 92, 110, 0.55)');
+      ctx.beginPath(); ctx.rect(x1, y1, usableW, p1h); ctx.clip();
+      const neb = ctx.createLinearGradient(0, y1, 0, y1 + p1h);
+      neb.addColorStop(0, '#07040f');
+      neb.addColorStop(0.6, '#2a1228');
+      neb.addColorStop(1, '#7c2d12');
+      ctx.fillStyle = neb;
+      ctx.fillRect(x1, y1, usableW, p1h);
+      this._stars(ctx, x1, y1, usableW, p1h * 0.55, 40, 108);
+
+      const pRad = usableW * 0.7;
+      const pg = ctx.createRadialGradient(x1 + usableW * 0.5, y1 + p1h + pRad * 0.72, 20, x1 + usableW * 0.5, y1 + p1h + pRad * 0.72, pRad);
+      pg.addColorStop(0, '#ea580c');
+      pg.addColorStop(0.35, '#451a2e');
+      pg.addColorStop(1, '#0d0914');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(x1 + usableW * 0.5, y1 + p1h + pRad * 0.72, pRad, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.imageSmoothingEnabled = false;
+      for (let i = 0; i < 6; i++) {
+        const fx = x1 + usableW * (0.22 + i * 0.11);
+        const fy = y1 + p1h * (0.36 + (i % 2) * 0.14) + Math.sin(t * 2.6 + i) * 2;
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(Math.PI * 0.85);
+        ctx.drawImage(i === 0 ? this.sprites.leadShip : this.sprites.escortCyan, -9, -8, 18, 16);
+        ctx.restore();
+      }
+      this._narrationBox(ctx, x1 + 8, y1 + 8, usableW - 16, 'We crossed 4.8 light-years... only to find the same grave.', 'left', '#ff3b52');
+      ctx.restore();
+
+      // Bottom panel: Ground-level devastation — ruined skyscrapers, downed ships, smoke, ash
+      const x2 = pad, y2 = y1 + p1h + gap;
+      ctx.save();
+      this._panelFrame(ctx, x2, y2, usableW, p2h, 'rgba(255, 122, 24, 0.55)');
+      ctx.beginPath(); ctx.rect(x2, y2, usableW, p2h); ctx.clip();
+      const sky = ctx.createLinearGradient(0, y2, 0, y2 + p2h);
+      sky.addColorStop(0, '#140b18');
+      sky.addColorStop(0.55, '#4a1d1f');
+      sky.addColorStop(1, '#1c1214');
+      ctx.fillStyle = sky;
+      ctx.fillRect(x2, y2, usableW, p2h);
+
+      // Rising dark smoke plumes
+      for (let i = 0; i < 5; i++) {
+        const sx = x2 + usableW * (0.14 + i * 0.19);
+        for (let k = 0; k < 4; k++) {
+          const sy = y2 + p2h - 60 - k * 28 - ((t * 14 + i * 11) % 24);
+          ctx.fillStyle = `rgba(20, 16, 22, ${0.5 - k * 0.08})`;
+          ctx.beginPath();
+          ctx.arc(sx + Math.sin(t + k + i) * 8, sy, 22 + k * 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Destroyed jagged skyscrapers
+      const buildings = [
+        { fx: 0.03, w: 0.11, h: 0.56, slant: 0.06 },
+        { fx: 0.16, w: 0.13, h: 0.44, slant: -0.04 },
+        { fx: 0.34, w: 0.16, h: 0.64, slant: 0.08 },
+        { fx: 0.56, w: 0.12, h: 0.38, slant: -0.06 },
+        { fx: 0.72, w: 0.14, h: 0.52, slant: 0.05 },
+        { fx: 0.87, w: 0.11, h: 0.42, slant: -0.03 }
+      ];
+      buildings.forEach((b, i) => {
+        const bx = x2 + usableW * b.fx;
+        const bw = usableW * b.w;
+        const bh = p2h * b.h;
+        const by = y2 + p2h - bh;
+        ctx.fillStyle = i % 2 === 0 ? '#0b080e' : '#130e16';
+        ctx.beginPath();
+        ctx.moveTo(bx, y2 + p2h);
+        ctx.lineTo(bx, by + bh * 0.14);
+        ctx.lineTo(bx + bw * 0.35, by);
+        ctx.lineTo(bx + bw * 0.62, by + bh * 0.22);
+        ctx.lineTo(bx + bw, by + bh * (0.08 + Math.abs(b.slant)));
+        ctx.lineTo(bx + bw, y2 + p2h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Scattered burning windows
+        ctx.fillStyle = '#ff7a18';
+        ctx.fillRect(bx + 6, by + bh * 0.32, 4, 3);
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(bx + bw - 10, by + bh * 0.48, 3, 3);
+      });
+
+      // Downed crashed starship in foreground rubble
+      const cx = x2 + usableW * 0.52;
+      const cy = y2 + p2h - 48;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.34);
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-42, 6);
+      ctx.lineTo(36, -12);
+      ctx.lineTo(14, 14);
+      ctx.lineTo(-34, 16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ff7a18';
+      ctx.fillRect(-10, -2, 8, 5);
+      ctx.restore();
+
+      // Ground rubble silhouette
+      ctx.fillStyle = '#070509';
+      ctx.fillRect(x2, y2 + p2h - 24, usableW, 24);
+
+      // Drifting glowing embers & ash
+      for (let i = 0; i < 24; i++) {
+        const ex = x2 + ((i * 47 + t * 22) % usableW);
+        const ey = y2 + p2h - ((i * 37 + t * 38) % p2h);
+        ctx.fillStyle = i % 3 === 0 ? '#ff7a18' : i % 3 === 1 ? '#ffd166' : 'rgba(200,200,210,0.45)';
+        ctx.fillRect(ex, ey, 2.5, 2.5);
+      }
+
+      this._narrationBox(ctx, x2 + 8, y2 + 8, usableW - 16, 'Ruined spires. Downed hulls. The exact same ash we fled.', 'left', '#ff7a18');
+      this._narrationBox(ctx, x2 + 10, y2 + p2h - 50, usableW - 20, '"No one survived the skyfall... only us."', 'center', 'rgba(255,255,255,0.45)');
+      ctx.restore();
+    }
+
+    // L2 OUTRO PAGE 2: Last survivors handing over resources + final passing hope
+    renderL2OutroPage2(ctx, W, H, t) {
+      ctx.fillStyle = '#03040a';
+      ctx.fillRect(0, 0, W, H);
+      const pad = 12;
+      const gap = 11;
+      const usableW = W - pad * 2;
+      const usableH = H - pad * 2 - 58;
+
+      ctx.save();
+      ctx.font = '700 11.5px "Courier New", monospace';
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.92)';
+      ctx.textAlign = 'left';
+      ctx.fillText('LAST GIFT  //  FINAL HOPE', pad, pad + 12);
+      ctx.restore();
+
+      const topY = pad + 22;
+      const p1h = Math.floor(usableH * 0.56);
+      const p2h = usableH - p1h - gap - 18;
+
+      // Top panel: Survivors handing glowing resource crate & DNA core to fleet officer
+      const x1 = pad, y1 = topY;
+      ctx.save();
+      this._panelFrame(ctx, x1, y1, usableW, p1h, 'rgba(52, 211, 153, 0.55)');
+      ctx.beginPath(); ctx.rect(x1, y1, usableW, p1h); ctx.clip();
+      const bg1 = ctx.createLinearGradient(0, y1, 0, y1 + p1h);
+      bg1.addColorStop(0, '#09101c');
+      bg1.addColorStop(1, '#121826');
+      ctx.fillStyle = bg1;
+      ctx.fillRect(x1, y1, usableW, p1h);
+
+      // Warm golden light beam radiating between the figures (final passing hope)
+      const midX = x1 + usableW * 0.5;
+      const midY = y1 + p1h * 0.62;
+      const hopeGlow = ctx.createRadialGradient(midX, midY, 4, midX, midY, 92 + Math.sin(t * 2.5) * 8);
+      hopeGlow.addColorStop(0, 'rgba(229, 184, 105, 0.65)');
+      hopeGlow.addColorStop(0.45, 'rgba(52, 211, 153, 0.25)');
+      hopeGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hopeGlow;
+      ctx.fillRect(x1, y1, usableW, p1h);
+
+      // Ground line
+      ctx.fillStyle = '#07090f';
+      ctx.fillRect(x1, y1 + p1h - 46, usableW, 46);
+
+      // Left silhouette: Local survivor
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(midX - 58, midY - 26, 22, 54);
+      ctx.beginPath(); ctx.arc(midX - 47, midY - 38, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(midX - 38, midY - 12, 24, 7);
+
+      // Right silhouette: Fleet commander
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(midX + 36, midY - 30, 24, 58);
+      ctx.beginPath(); ctx.arc(midX + 48, midY - 42, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2cf6ff';
+      ctx.fillRect(midX + 40, midY - 44, 10, 4);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(midX + 14, midY - 12, 24, 7);
+
+      // Glowing resource crate & DNA core held between them
+      ctx.fillStyle = '#34d399';
+      ctx.fillRect(midX - 10, midY - 18, 20, 18);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(midX - 6, midY - 14, 12, 10);
+
+      this._narrationBox(ctx, x1 + 8, y1 + 8, usableW - 16, '"Take our fuel cells, water, and hull alloy. Keep flying."', 'left', '#34d399');
+      this._narrationBox(ctx, x1 + 10, y1 + p1h - 44, usableW - 20, 'A final spark of hope passed from one dying world to another.', 'center', '#e5b869');
+      ctx.restore();
+
+      // Bottom panel: Gratitude & sorrow message as the fleet pulls back
+      const x2 = pad, y2 = y1 + p1h + gap;
+      ctx.save();
+      this._panelFrame(ctx, x2, y2, usableW, p2h, 'rgba(229, 184, 105, 0.45)');
+      ctx.beginPath(); ctx.rect(x2, y2, usableW, p2h); ctx.clip();
+      ctx.fillStyle = '#060a14';
+      ctx.fillRect(x2, y2, usableW, p2h);
+      this._stars(ctx, x2, y2, usableW, p2h, 65, 211);
+
+      const cx = x2 + usableW * 0.5;
+      const cy = y2 + p2h * 0.42;
+      const ringR = 26 + Math.sin(t * 2) * 3;
+      ctx.strokeStyle = 'rgba(229, 184, 105, 0.45)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx, cy, ringR, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#e5b869';
+      ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+      this._narrationBox(ctx, x2 + 10, y2 + p2h - 62, usableW - 20, '"We are sorry we cannot save you. We will carry your light with us."', 'center', '#2cf6ff');
+      ctx.restore();
+    }
+
+    // L2 OUTRO PAGE 3: Taking off and spotting an aggressive unknown alien armada leaving in the distance
+    renderL2OutroPage3(ctx, W, H, t) {
+      ctx.fillStyle = '#03040a';
+      ctx.fillRect(0, 0, W, H);
+      const pad = 12;
+      const gap = 11;
+      const usableW = W - pad * 2;
+      const usableH = H - pad * 2 - 58;
+
+      ctx.save();
+      ctx.font = '700 11.5px "Courier New", monospace';
+      ctx.fillStyle = 'rgba(255, 59, 82, 0.94)';
+      ctx.textAlign = 'left';
+      ctx.fillText('DEPARTURE  //  CONTACT', pad, pad + 12);
+      ctx.restore();
+
+      const topY = pad + 22;
+      const p1h = Math.floor(usableH * 0.58);
+      const p2h = usableH - p1h - gap - 18;
+
+      // Top panel: Fleet lifting off while aggressive alien armada retreats into deep red/violet distance
+      const x1 = pad, y1 = topY;
+      ctx.save();
+      this._panelFrame(ctx, x1, y1, usableW, p1h, 'rgba(255, 59, 82, 0.65)');
+      ctx.beginPath(); ctx.rect(x1, y1, usableW, p1h); ctx.clip();
+      const bg = ctx.createLinearGradient(0, y1, 0, y1 + p1h);
+      bg.addColorStop(0, '#1a061c');
+      bg.addColorStop(0.55, '#090716');
+      bg.addColorStop(1, '#03040a');
+      ctx.fillStyle = bg;
+      ctx.fillRect(x1, y1, usableW, p1h);
+      this._stars(ctx, x1, y1, usableW, p1h, 90, 404);
+
+      // Distant aggressive alien armada silhouettes with glowing crimson trails
+      const drawHostile = (ax, ay, sc) => {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = 'rgba(255, 46, 136, 0.55)';
+        ctx.fillRect(ax - 18 * sc, ay - 2 * sc, 16 * sc, 3 * sc);
+        ctx.restore();
+        ctx.fillStyle = '#09030e';
+        ctx.strokeStyle = '#ff2e88';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(ax + 16 * sc, ay);
+        ctx.lineTo(ax - 6 * sc, ay - 11 * sc);
+        ctx.lineTo(ax - 14 * sc, ay);
+        ctx.lineTo(ax - 6 * sc, ay + 11 * sc);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      };
+      const drift = Math.sin(t * 1.4) * 5;
+      drawHostile(x1 + usableW * 0.72 + drift, y1 + p1h * 0.24, 1.3);
+      drawHostile(x1 + usableW * 0.56 + drift, y1 + p1h * 0.31, 0.9);
+      drawHostile(x1 + usableW * 0.84 + drift, y1 + p1h * 0.34, 0.85);
+      drawHostile(x1 + usableW * 0.65 + drift, y1 + p1h * 0.41, 0.7);
+      drawHostile(x1 + usableW * 0.48 + drift, y1 + p1h * 0.2, 0.65);
+
+      // Faint targeting reticle over the distant armada
+      const rx = x1 + usableW * 0.68 + drift;
+      const ry = y1 + p1h * 0.3;
+      ctx.strokeStyle = 'rgba(255, 59, 82, 0.6)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.arc(rx, ry, 52, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Player fleet ascending in foreground left
+      ctx.imageSmoothingEnabled = false;
+      for (let i = 0; i < 6; i++) {
+        const fx = x1 + 32 + (i % 3) * 26;
+        const fy = y1 + p1h - 76 + Math.floor(i / 3) * 28 + Math.sin(t * 2.5 + i) * 2;
+        ctx.drawImage(i === 0 ? this.sprites.leadShip : this.sprites.escortCyan, fx, fy, 20, 18);
+      }
+
+      this._narrationBox(ctx, x1 + 8, y1 + 8, usableW - 16, 'As we lifted off, long-range sensors caught movement...', 'left', '#ff3b52');
+      ctx.restore();
+
+      // Bottom panel: Sensor alert readout
+      const x2 = pad, y2 = y1 + p1h + gap;
+      ctx.save();
+      this._panelFrame(ctx, x2, y2, usableW, p2h, 'rgba(255, 59, 82, 0.5)');
+      ctx.beginPath(); ctx.rect(x2, y2, usableW, p2h); ctx.clip();
+      ctx.fillStyle = '#08050d';
+      ctx.fillRect(x2, y2, usableW, p2h);
+
+      ctx.font = 'bold 10px "Courier New", monospace';
+      ctx.textAlign = 'left';
+      let ty = y2 + 24;
+      [
+        ['CONTACT', 'UNKNOWN ARMADA — 14+ HULLS'],
+        ['VECTOR', 'DEPARTING OUTER SYSTEM'],
+        ['SIGNATURE', 'MATCHES AETHELGARD RIFT'],
+        ['STATUS', 'OUT OF WEAPONS RANGE']
+      ].forEach(([k, v], i) => {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillText(k, x2 + 12, ty);
+        ctx.fillStyle = i === 2 ? '#ff3b52' : '#e5b869';
+        ctx.fillText(v, x2 + 88, ty);
+        ty += 17;
+      });
+
+      this._narrationBox(ctx, x2 + 8, y2 + p2h - 50, usableW - 16, 'Could they be the ones erasing entire worlds...?', 'center', '#ff3b52');
       ctx.restore();
     }
   }
@@ -1680,18 +2293,24 @@
       this.continueBtn = document.getElementById('comic-continue-btn');
       this.titleDrop = document.getElementById('title-drop');
       this.hudEl = document.getElementById('hud');
+      this.hudLevelEl = document.getElementById('hud-level');
+      this.hudDistEl = document.getElementById('hud-dist');
       this.scoreEl = document.getElementById('hud-score');
       this.hpBarEl = document.getElementById('hp-bar');
       this.fleetPipsEl = document.getElementById('fleet-pips');
       this.strikeBtn = document.getElementById('strike-btn');
       this.strikeArc = document.getElementById('strike-arc');
       this.strikePct = document.getElementById('strike-pct');
+      this.hyperBtn = document.getElementById('hyper-btn');
+      this.hyperArc = document.getElementById('hyper-arc');
+      this.hyperPct = document.getElementById('hyper-pct');
       this.alertEl = document.getElementById('alert-popup');
       this.touchHint = document.getElementById('touch-hint');
       this.curtain = document.getElementById('fade-curtain');
 
       this.pauseModal = document.getElementById('pause-modal');
       this.completeModal = document.getElementById('complete-modal');
+      this.completeL2Modal = document.getElementById('complete-l2-modal');
       this.gameoverModal = document.getElementById('gameover-modal');
 
       this.W = 390;
@@ -1699,19 +2318,26 @@
       this.dpr = 1;
 
       this.state = STATE.COMIC_1;
+      this.currentLevel = 1;
       this.time = 0;
       this.lastFrame = 0;
 
       this.levelTime = 0;
+      this.distanceRemaining = L2_START_DIST;
       this.score = 0;
       this.kills = 0;
       this.strikesUsed = 0;
+      this.hypersUsed = 0;
       this.hp = MAX_HP;
       this.invulnTimer = 0;
       this.strikeCharge = 0;
       this.wasStrikeReady = false;
       this.strikeActiveTimer = 0;
       this.strikeBeamFired = false;
+      this.hyperCharge = 0;
+      this.wasHyperReady = false;
+      this.hyperActiveTimer = 0;
+      this.hyperDuration = 1.85;
       this.screenShake = 0;
       this.flashAlpha = 0;
 
@@ -1724,6 +2350,9 @@
       this.bullets = [];
       this.asteroids = [];
       this.stars = [];
+      this.bgPlanets = [];
+      this.planetSpawnTimer = 6.5;
+      this.nextPlanetTheme = 0;
       this.spawnTimer = 0;
       this.beltWaveTimer = 0;
 
@@ -1817,8 +2446,10 @@
       }, delay);
     }
 
-    _triggerTitleDrop() {
+    _triggerTitleDrop(eyebrow = 'LEVEL 01', main = 'THE ESCAPE') {
       if (this.titleDropTimer) clearTimeout(this.titleDropTimer);
+      this.titleDrop.querySelector('.td-eyebrow').textContent = eyebrow;
+      this.titleDrop.querySelector('.td-main').textContent = main;
       this.titleDrop.classList.add('show');
       this.titleDropTimer = setTimeout(() => {
         this.titleDrop.classList.remove('show');
@@ -1827,11 +2458,12 @@
 
     _setState(next) {
       this.state = next;
-      const inComic = next === STATE.COMIC_1 || next === STATE.COMIC_2 || next === STATE.COMIC_OUTRO;
+      const inComic = next === STATE.COMIC_1 || next === STATE.COMIC_2 || next === STATE.COMIC_OUTRO || next === STATE.COMIC_L2_OUTRO_1 || next === STATE.COMIC_L2_OUTRO_2 || next === STATE.COMIC_L2_OUTRO_3;
       this.continueBtn.style.display = inComic ? 'flex' : 'none';
       this.hudEl.style.display = (next === STATE.PLAYING || next === STATE.PAUSED) ? 'block' : 'none';
       this.pauseModal.classList.toggle('open', next === STATE.PAUSED);
       this.completeModal.classList.toggle('open', next === STATE.COMPLETE);
+      this.completeL2Modal.classList.toggle('open', next === STATE.COMPLETE_L2);
       this.gameoverModal.classList.toggle('open', next === STATE.GAMEOVER);
       if (next !== STATE.PLAYING) {
         this.alertEl.classList.remove('show');
@@ -1839,17 +2471,25 @@
       }
     }
 
-    _resetLevel() {
+    _resetLevel(level = 1) {
+      this.currentLevel = level;
       this.levelTime = 0;
-      this.score = 0;
-      this.kills = 0;
-      this.strikesUsed = 0;
+      this.distanceRemaining = L2_START_DIST;
+      if (level === 1) {
+        this.score = 0;
+        this.kills = 0;
+        this.strikesUsed = 0;
+      }
+      this.hypersUsed = 0;
       this.hp = MAX_HP;
       this.invulnTimer = 0;
       this.strikeCharge = 0;
       this.wasStrikeReady = false;
       this.strikeActiveTimer = 0;
       this.strikeBeamFired = false;
+      this.hyperCharge = 0;
+      this.wasHyperReady = false;
+      this.hyperActiveTimer = 0;
       this.screenShake = 0;
       this.flashAlpha = 0;
       this.beltAlertShown = false;
@@ -1858,9 +2498,16 @@
 
       this.bullets = [];
       this.asteroids = [];
+      this.bgPlanets = [];
+      this.planetSpawnTimer = level === 2 ? 4.5 : 6.5;
+      this.nextPlanetTheme = Math.floor(Math.random() * 5);
       this.particles.clear();
       this.spawnTimer = 0.25;
       this.beltWaveTimer = 0;
+
+      this.hudLevelEl.textContent = level === 2 ? 'LVL 2' : 'LVL 1';
+      this.hudDistEl.style.display = level === 2 ? 'block' : 'none';
+      this.hyperBtn.style.display = level === 2 ? 'flex' : 'none';
 
       this.player.x = this.W / 2;
       this.player.targetX = this.W / 2;
@@ -1872,6 +2519,9 @@
 
     _updateHUD() {
       this.scoreEl.textContent = String(this.score).padStart(5, '0');
+      if (this.currentLevel === 2) {
+        this.hudDistEl.textContent = `${Math.max(0, this.distanceRemaining).toFixed(1)} LY`;
+      }
       const segs = this.hpBarEl.children;
       for (let i = 0; i < segs.length; i++) {
         segs[i].className = 'hp-seg';
@@ -1885,6 +2535,13 @@
       const isReady = pct >= 100;
       this.strikeBtn.classList.toggle('ready', isReady);
       this.strikePct.textContent = isReady ? 'READY' : pct + '%';
+
+      const hPct = Math.min(100, Math.round(this.hyperCharge));
+      const hOffset = STRIKE_ARC_LEN * (1 - hPct / 100);
+      this.hyperArc.style.strokeDashoffset = String(hOffset);
+      const hReady = hPct >= 100;
+      this.hyperBtn.classList.toggle('ready', hReady);
+      this.hyperPct.textContent = hReady ? 'WARP' : hPct + '%';
     }
 
     _activateFleetStrike() {
@@ -1900,8 +2557,30 @@
       this._updateHUD();
     }
 
+    _activateHyperjump() {
+      if (this.state !== STATE.PLAYING || this.currentLevel !== 2) return;
+      if (this.hyperCharge < 100 || this.hyperActiveTimer > 0) return;
+      this.audio.unlock();
+      this.audio.playHyperjump();
+      this.hyperCharge = 0;
+      this.wasHyperReady = false;
+      this.hyperActiveTimer = this.hyperDuration;
+      this.hypersUsed++;
+      this.screenShake = 12;
+      this.flashAlpha = 0.55;
+      this.distanceRemaining = Math.max(L2_END_DIST, this.distanceRemaining - HYPERJUMP_DISTANCE);
+      this.particles.spawnWave(this.player.x, this.player.y, 130, '#2cf6ff', 0.52);
+      this.particles.spawnWave(this.player.x, this.player.y, 90, '#e5b869', 0.44);
+      this.particles.spawnPopup(this.player.x, this.player.y - 40, `-${HYPERJUMP_DISTANCE.toFixed(1)} LY`, '#e5b869');
+      for (let i = this.asteroids.length - 1; i >= 0; i--) {
+        const a = this.asteroids[i];
+        this.particles.spawnBurst(a.x, a.y, 8, ['#e5b869', '#2cf6ff', '#a855f7', '#ffffff'], 50, 220, 2.8, 0.4);
+        this.asteroids.splice(i, 1);
+      }
+      this._updateHUD();
+    }
+
     _spawnBeltWave() {
-      // Dense staggered row nearly filling the top width with at least one fair navigable gap
       const cols = Math.max(5, Math.floor((this.W - 28) / 48));
       const cellW = (this.W - 28) / cols;
       const gapCol = Math.floor(Math.random() * cols);
@@ -1927,9 +2606,9 @@
           this._fadeTransition(() => this._setState(STATE.COMIC_2));
         } else if (this.state === STATE.COMIC_2) {
           this._fadeTransition(() => {
-            this._resetLevel();
+            this._resetLevel(1);
             this._setState(STATE.PLAYING);
-            this._triggerTitleDrop();
+            this._triggerTitleDrop('LEVEL 01', 'THE ESCAPE');
           });
         } else if (this.state === STATE.COMIC_OUTRO) {
           this.audio.playLevelComplete();
@@ -1938,12 +2617,29 @@
           document.getElementById('comp-strikes').textContent = String(this.strikesUsed);
           document.getElementById('comp-fleet').textContent = `${FLEET_COUNT} / ${FLEET_COUNT}`;
           this._setState(STATE.COMPLETE);
+        } else if (this.state === STATE.COMIC_L2_OUTRO_1) {
+          this._fadeTransition(() => this._setState(STATE.COMIC_L2_OUTRO_2));
+        } else if (this.state === STATE.COMIC_L2_OUTRO_2) {
+          this._fadeTransition(() => this._setState(STATE.COMIC_L2_OUTRO_3));
+        } else if (this.state === STATE.COMIC_L2_OUTRO_3) {
+          this.audio.playLevelComplete();
+          document.getElementById('comp2-score').textContent = String(this.score);
+          document.getElementById('comp2-kills').textContent = String(this.kills);
+          document.getElementById('comp2-strikes').textContent = String(this.strikesUsed);
+          document.getElementById('comp2-hypers').textContent = String(this.hypersUsed);
+          document.getElementById('comp2-fleet').textContent = `${FLEET_COUNT} / ${FLEET_COUNT}`;
+          this._setState(STATE.COMPLETE_L2);
         }
       });
 
       this.strikeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         this._activateFleetStrike();
+      });
+
+      this.hyperBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._activateHyperjump();
       });
 
       const toggleMuteUI = () => {
@@ -1967,9 +2663,9 @@
       });
       document.getElementById('pause-restart-btn').addEventListener('click', () => {
         this.audio.playUIClick();
-        this._resetLevel();
+        this._resetLevel(this.currentLevel);
         this._setState(STATE.PLAYING);
-        this._triggerTitleDrop();
+        this._triggerTitleDrop(this.currentLevel === 2 ? 'LEVEL 02' : 'LEVEL 01', this.currentLevel === 2 ? 'ADMIDST THE STARS' : 'THE ESCAPE');
       });
       const goIntro = () => {
         this.audio.playUIClick();
@@ -1977,19 +2673,43 @@
       };
       document.getElementById('pause-intro-btn').addEventListener('click', goIntro);
       document.getElementById('comp-intro-btn').addEventListener('click', goIntro);
+      document.getElementById('comp2-intro-btn').addEventListener('click', goIntro);
       document.getElementById('go-intro-btn').addEventListener('click', goIntro);
+
+      document.getElementById('next-level-btn').addEventListener('click', () => {
+        this.audio.playUIClick();
+        this._fadeTransition(() => {
+          this._resetLevel(2);
+          this._setState(STATE.PLAYING);
+          this._triggerTitleDrop('LEVEL 02', 'ADMIDST THE STARS');
+        });
+      });
+
+      document.getElementById('replay-l2-btn').addEventListener('click', () => {
+        this.audio.playUIClick();
+        this._resetLevel(2);
+        this._setState(STATE.PLAYING);
+        this._triggerTitleDrop('LEVEL 02', 'ADMIDST THE STARS');
+      });
+
+      document.getElementById('comp2-replay-l1-btn').addEventListener('click', () => {
+        this.audio.playUIClick();
+        this._resetLevel(1);
+        this._setState(STATE.PLAYING);
+        this._triggerTitleDrop('LEVEL 01', 'THE ESCAPE');
+      });
 
       document.getElementById('retry-btn').addEventListener('click', () => {
         this.audio.playUIClick();
-        this._resetLevel();
+        this._resetLevel(this.currentLevel);
         this._setState(STATE.PLAYING);
-        this._triggerTitleDrop();
+        this._triggerTitleDrop(this.currentLevel === 2 ? 'LEVEL 02' : 'LEVEL 01', this.currentLevel === 2 ? 'ADMIDST THE STARS' : 'THE ESCAPE');
       });
       document.getElementById('play-again-btn').addEventListener('click', () => {
         this.audio.playUIClick();
-        this._resetLevel();
+        this._resetLevel(1);
         this._setState(STATE.PLAYING);
-        this._triggerTitleDrop();
+        this._triggerTitleDrop('LEVEL 01', 'THE ESCAPE');
       });
 
       const onDown = (e) => {
@@ -2022,6 +2742,7 @@
         if (e.code === 'ArrowRight' || e.code === 'KeyD') this.keys.right = true;
         if (e.code === 'Space') this.keys.fire = true;
         if (e.code === 'KeyF' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') this._activateFleetStrike();
+        if (e.code === 'KeyH' || e.code === 'KeyE') this._activateHyperjump();
       });
       window.addEventListener('keyup', (e) => {
         if (e.code === 'ArrowLeft' || e.code === 'KeyA') this.keys.left = false;
@@ -2042,6 +2763,12 @@
         this.comic.renderPage2(this.ctx, this.W, this.H, this.time);
       } else if (this.state === STATE.COMIC_OUTRO) {
         this.comic.renderOutroPage(this.ctx, this.W, this.H, this.time);
+      } else if (this.state === STATE.COMIC_L2_OUTRO_1) {
+        this.comic.renderL2OutroPage1(this.ctx, this.W, this.H, this.time);
+      } else if (this.state === STATE.COMIC_L2_OUTRO_2) {
+        this.comic.renderL2OutroPage2(this.ctx, this.W, this.H, this.time);
+      } else if (this.state === STATE.COMIC_L2_OUTRO_3) {
+        this.comic.renderL2OutroPage3(this.ctx, this.W, this.H, this.time);
       } else if (this.state === STATE.PLAYING) {
         this._updateGame(dt);
         this._renderGame();
@@ -2061,29 +2788,52 @@
       if (this.invulnTimer > 0) this.invulnTimer -= dt;
       if (this.screenShake > 0) this.screenShake = Math.max(0, this.screenShake - dt * 28);
       if (this.flashAlpha > 0) this.flashAlpha = Math.max(0, this.flashAlpha - dt * 2.2);
+      if (this.hyperActiveTimer > 0) this.hyperActiveTimer = Math.max(0, this.hyperActiveTimer - dt);
 
-      // Minimalist Asteroid Belt advisory
-      if (this.levelTime >= BELT_START_TIME && !this.beltAlertShown) {
-        this.beltAlertShown = true;
-        this.alertEl.classList.add('show');
-        this.alertTimer = 4.0;
-        this.audio.playAlertSiren();
+      if (this.currentLevel === 1) {
+        if (this.levelTime >= BELT_START_TIME && !this.beltAlertShown) {
+          this.beltAlertShown = true;
+          this.alertEl.classList.add('show');
+          this.alertTimer = 4.0;
+          this.audio.playAlertSiren();
+        }
+        if (this.levelTime >= LEVEL_DURATION) {
+          this.state = STATE.OUTRO_FADE;
+          this.alertEl.classList.remove('show');
+          this._fadeTransition(() => {
+            this._setState(STATE.COMIC_OUTRO);
+          }, true);
+          return;
+        }
+      } else {
+        this.distanceRemaining = Math.max(0, this.distanceRemaining - L2_CRUISE_SPEED * dt);
+        if (this.distanceRemaining <= L2_END_DIST) {
+          this.state = STATE.OUTRO_FADE;
+          this.alertEl.classList.remove('show');
+          this._fadeTransition(() => {
+            this._setState(STATE.COMIC_L2_OUTRO_1);
+          }, true);
+          return;
+        }
       }
 
-      // Slowly fade into Outro Comic after surviving the asteroid belt
-      if (this.levelTime >= LEVEL_DURATION) {
-        this.state = STATE.OUTRO_FADE;
-        this.alertEl.classList.remove('show');
-        this._fadeTransition(() => {
-          this._setState(STATE.COMIC_OUTRO);
-        }, true);
-        return;
-      }
-
-      const speedBoost = this.levelTime >= BELT_START_TIME ? 1.7 : 1.05;
+      const warpIntensity = this.hyperActiveTimer > 0 ? Math.sin((this.hyperActiveTimer / this.hyperDuration) * Math.PI) : 0;
+      const warpBoost = 1 + warpIntensity * 5.2;
+      const speedBoost = (this.currentLevel === 1 && this.levelTime >= BELT_START_TIME ? 1.7 : 1.15) * warpBoost;
       for (const s of this.stars) {
         s.y += s.speed * speedBoost * dt;
         if (s.y > this.H + 4) { s.y = -4; s.x = Math.random() * this.W; }
+      }
+
+      this.planetSpawnTimer -= dt;
+      if (this.planetSpawnTimer <= 0) {
+        this.bgPlanets.push(new PassingPlanet(this.W, this.nextPlanetTheme++));
+        this.planetSpawnTimer = 8.5 + Math.random() * 6.5;
+      }
+      for (let i = this.bgPlanets.length - 1; i >= 0; i--) {
+        const p = this.bgPlanets[i];
+        p.update(dt, speedBoost * 0.9);
+        if (p.y > this.H + p.r * 2.5) this.bgPlanets.splice(i, 1);
       }
 
       if (this.keys.left) this.player.targetX = Math.max(26, this.player.targetX - 360 * dt);
@@ -2141,29 +2891,41 @@
         if (b.y < -20) this.bullets.splice(i, 1);
       }
 
-      // Brisk spawns -> Mid-stage multi-lane -> MASSIVE Asteroid Belt finale
-      if (this.levelTime < BELT_START_TIME) {
-        this.spawnTimer -= dt;
-        if (this.spawnTimer <= 0) {
-          if (this.levelTime < 35) {
-            this.spawnTimer = 0.48 - (this.levelTime / 35) * 0.14;
-            const tier = Math.random() > 0.72 ? 2 : 1;
-            this.asteroids.push(new Asteroid(24 + Math.random() * (this.W - 48), -40, tier, 1.05));
-          } else {
-            this.spawnTimer = 0.29;
-            const count = Math.random() > 0.65 ? 2 : 1;
-            for (let k = 0; k < count; k++) {
-              const r = Math.random();
-              const tier = r > 0.76 ? 3 : r > 0.4 ? 2 : 1;
-              this.asteroids.push(new Asteroid(24 + Math.random() * (this.W - 48), -40 - k * 28, tier, 1.25));
+      if (this.currentLevel === 1) {
+        if (this.levelTime < BELT_START_TIME) {
+          this.spawnTimer -= dt;
+          if (this.spawnTimer <= 0) {
+            if (this.levelTime < 16) {
+              this.spawnTimer = 0.46 - (this.levelTime / 16) * 0.12;
+              const tier = Math.random() > 0.72 ? 2 : 1;
+              this.asteroids.push(new Asteroid(24 + Math.random() * (this.W - 48), -40, tier, 1.05));
+            } else {
+              this.spawnTimer = 0.29;
+              const count = Math.random() > 0.65 ? 2 : 1;
+              for (let k = 0; k < count; k++) {
+                const r = Math.random();
+                const tier = r > 0.76 ? 3 : r > 0.4 ? 2 : 1;
+                this.asteroids.push(new Asteroid(24 + Math.random() * (this.W - 48), -40 - k * 28, tier, 1.25));
+              }
             }
           }
+        } else {
+          this.beltWaveTimer -= dt;
+          if (this.beltWaveTimer <= 0) {
+            this.beltWaveTimer = 0.92;
+            this._spawnBeltWave();
+          }
         }
-      } else {
-        this.beltWaveTimer -= dt;
-        if (this.beltWaveTimer <= 0) {
-          this.beltWaveTimer = 0.92;
-          this._spawnBeltWave();
+      } else if (this.hyperActiveTimer <= 0) {
+        this.spawnTimer -= dt;
+        if (this.spawnTimer <= 0) {
+          this.spawnTimer = 0.34;
+          const count = Math.random() > 0.55 ? 2 : 1;
+          for (let k = 0; k < count; k++) {
+            const r = Math.random();
+            const tier = r > 0.72 ? 3 : r > 0.36 ? 2 : 1;
+            this.asteroids.push(new Asteroid(24 + Math.random() * (this.W - 48), -40 - k * 34, tier, 1.32));
+          }
         }
       }
 
@@ -2187,6 +2949,13 @@
               this.strikeCharge = Math.min(100, this.strikeCharge + STRIKE_CHARGE_PER_HIT);
               if (this.strikeCharge >= 100 && !this.wasStrikeReady) {
                 this.wasStrikeReady = true;
+                this.audio.playChargeReady();
+              }
+            }
+            if (this.currentLevel === 2 && this.hyperActiveTimer <= 0 && this.hyperCharge < 100) {
+              this.hyperCharge = Math.min(100, this.hyperCharge + HYPERJUMP_CHARGE_PER_HIT);
+              if (this.hyperCharge >= 100 && !this.wasHyperReady) {
+                this.wasHyperReady = true;
                 this.audio.playChargeReady();
               }
             }
@@ -2249,37 +3018,59 @@
       ctx.fillStyle = '#03040a';
       ctx.fillRect(-10, -10, this.W + 20, this.H + 20);
       const neb = ctx.createRadialGradient(this.W * 0.2, this.H * 0.25, 10, this.W * 0.2, this.H * 0.25, this.W * 0.75);
-      neb.addColorStop(0, 'rgba(88, 28, 135, 0.2)');
-      neb.addColorStop(0.6, 'rgba(15, 23, 42, 0.08)');
+      if (this.currentLevel === 2) {
+        neb.addColorStop(0, 'rgba(14, 116, 144, 0.22)');
+        neb.addColorStop(0.55, 'rgba(88, 28, 135, 0.14)');
+      } else {
+        neb.addColorStop(0, 'rgba(88, 28, 135, 0.2)');
+        neb.addColorStop(0.6, 'rgba(15, 23, 42, 0.08)');
+      }
       neb.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = neb;
       ctx.fillRect(0, 0, this.W, this.H);
 
-      // Receding damaged home planet
-      const recede = Math.min(1, this.levelTime / 80);
-      const pr = 115 * (1 - recede * 0.72);
-      const py = this.H + 45 - recede * 180;
-      if (pr > 12) {
-        ctx.save();
-        ctx.globalAlpha = 0.85 - recede * 0.55;
-        const pg = ctx.createRadialGradient(this.W * 0.5, py - pr * 0.25, pr * 0.1, this.W * 0.5, py, pr);
-        pg.addColorStop(0, '#ff7a18');
-        pg.addColorStop(0.45, '#7f1d1d');
-        pg.addColorStop(0.85, '#1f1635');
-        pg.addColorStop(1, 'rgba(3,4,10,0)');
-        ctx.fillStyle = pg;
-        ctx.beginPath(); ctx.arc(this.W * 0.5, py, pr, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
+      const warpIntensity = this.hyperActiveTimer > 0 ? Math.sin((this.hyperActiveTimer / this.hyperDuration) * Math.PI) : 0;
+      const isWarping = warpIntensity > 0.05;
 
+      // Chromatic stretched warp starlight streaks
       for (const s of this.stars) {
-        ctx.globalAlpha = s.alpha;
-        ctx.fillStyle = s.color;
-        ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+        if (isWarping) {
+          const streak = 24 + warpIntensity * 72;
+          ctx.globalAlpha = Math.min(1, s.alpha + 0.2);
+          ctx.fillStyle = '#a855f7';
+          ctx.fillRect(Math.round(s.x - 1), Math.round(s.y - streak), Math.max(1.5, s.size * 0.7), streak);
+          ctx.fillStyle = '#2cf6ff';
+          ctx.fillRect(Math.round(s.x + 1), Math.round(s.y - streak * 0.85), Math.max(1.5, s.size * 0.7), streak * 0.85);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(Math.round(s.x), Math.round(s.y - streak * 0.6), Math.max(1.5, s.size * 0.6), streak * 0.6);
+        } else {
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+        }
       }
       ctx.globalAlpha = 1;
 
-      // Active Fleet Strike beams
+      for (const p of this.bgPlanets) p.render(ctx);
+
+      if (this.currentLevel === 1) {
+        const recede = Math.min(1, this.levelTime / 14);
+        if (recede < 1) {
+          const pr = 115 * (1 - recede * 0.65);
+          const py = this.H + 45 + recede * 175;
+          ctx.save();
+          ctx.globalAlpha = (1 - recede) * 0.88;
+          const pg = ctx.createRadialGradient(this.W * 0.5, py - pr * 0.25, pr * 0.1, this.W * 0.5, py, pr);
+          pg.addColorStop(0, '#ff7a18');
+          pg.addColorStop(0.45, '#7f1d1d');
+          pg.addColorStop(0.85, '#1f1635');
+          pg.addColorStop(1, 'rgba(3,4,10,0)');
+          ctx.fillStyle = pg;
+          ctx.beginPath(); ctx.arc(this.W * 0.5, py, pr, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+      }
+
       if (this.strikeActiveTimer > 0 && this.strikeActiveTimer <= 1.2) {
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
@@ -2300,8 +3091,9 @@
       for (const a of this.asteroids) a.render(ctx);
 
       ctx.imageSmoothingEnabled = false;
+      const warpPlume = warpIntensity * 68;
       for (const e of this.escorts) {
-        this._drawPlume(ctx, e.x, e.y + 11, e.beam, 16 + Math.sin(this.time * 28 + e.phase) * 5, 4);
+        this._drawPlume(ctx, e.x, e.y + 11, isWarping ? '#e5b869' : e.beam, 16 + warpPlume + Math.sin(this.time * 28 + e.phase) * 5, isWarping ? 8 : 4);
         ctx.drawImage(this.sprites[e.spr], Math.round(e.x - 13), Math.round(e.y - 12), 26, 24);
       }
 
@@ -2317,8 +3109,23 @@
 
       const blink = this.invulnTimer > 0 && Math.floor(this.invulnTimer * 14) % 2 === 0;
       if (!blink) {
-        this._drawPlume(ctx, this.player.x, this.player.y + 16, '#2cf6ff', 24 + Math.sin(this.time * 32) * 6, 6);
+        // Dual afterburner plumes during Hyperjump
+        if (isWarping) {
+          this._drawPlume(ctx, this.player.x - 9, this.player.y + 15, '#2cf6ff', 38 + warpPlume, 8);
+          this._drawPlume(ctx, this.player.x + 9, this.player.y + 15, '#a855f7', 38 + warpPlume, 8);
+        }
+        this._drawPlume(ctx, this.player.x, this.player.y + 16, isWarping ? '#ffffff' : '#2cf6ff', 24 + warpPlume + Math.sin(this.time * 32) * 6, isWarping ? 11 : 6);
         ctx.drawImage(this.sprites.leadShip, Math.round(this.player.x - 19), Math.round(this.player.y - 17), 38, 35);
+      }
+
+      // Edge-vignette warp tunnel during Hyperjump
+      if (isWarping) {
+        const vig = ctx.createRadialGradient(this.W / 2, this.H / 2, this.W * 0.22, this.W / 2, this.H / 2, this.W * 0.85);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(0.65, `rgba(44, 246, 255, ${warpIntensity * 0.14})`);
+        vig.addColorStop(1, `rgba(88, 28, 135, ${warpIntensity * 0.48})`);
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, this.W, this.H);
       }
 
       this.particles.render(ctx);
